@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProStore | Professional Shopping</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+   <nav class="navbar">
+    <div class="logo">ProStore</div>
+    <div class="theme-toggle" onclick="toggleTheme()">
+        <i id="theme-icon" class="fas fa-moon"></i>
+    </div>
+    <div class="cart-icon" onclick="toggleCart()">
+        <i class="fas fa-shopping-basket"></i>
+        <span id="cart-count">0</span>
+    </div>
+</nav>
+    <div class="search-section">
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="product-search" placeholder="Search products..." onkeyup="searchProducts()">
+    </div>
+</div>
+    <div class="container">
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+            <button class="filter-btn" onclick="filterProducts('Electronics')">Electronics</button>
+            <button class="filter-btn" onclick="filterProducts('Fashion')">Fashion</button>
+        </div>
+
+        <main id="product-container" class="product-grid"></main>
+    </div>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Shopping Cart</h3>
+            <button class="close-btn" onclick="toggleCart()">&times;</button>
+        </div>
+        <div id="cart-items" class="cart-items-container">
+            </div>
+        <div class="cart-footer">
+            <div class="total-section">
+                <span>Total Amount:</span>
+                <span id="cart-total">$0</span>
+            </div>
+            <button class="checkout-btn" onclick="openCheckout()">Checkout Now</button>
+        </div>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2><i class="fas fa-check-circle"></i> Complete Order</h2>
+            <p id="order-summary-text"></p>
+            
+            <form id="checkout-form" onsubmit="processOrder(event)">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="text" placeholder="Shipping Address" required>
+                <div class="form-row">
+                    <input type="text" placeholder="03xxxxxxxxx" required>
+                    <input type="text" placeholder="CVV" required>
+                </div>
+                <button type="submit" class="confirm-pay-btn">Confirm & Pay</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
